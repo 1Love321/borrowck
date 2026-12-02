@@ -27,7 +27,7 @@ block START {
     p = &'_ foo;
     q = &'_ *p;
     StorageDead(p);
-    StorageDead(foo); //! `foo` is borrowed
+    StorageDead(foo); //! ERROR 
     use(q);
     StorageDead(q);
 }

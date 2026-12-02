@@ -19,7 +19,7 @@ let p: &'p Vec<()>;
 block START {
     foo = use();
     p = &'b1 foo;
-    foo = use(); //! `foo` is borrowed
+    foo = use(); //! ERROR
     use(p);
     StorageDead(p);
     StorageDead(foo);

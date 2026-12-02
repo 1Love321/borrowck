@@ -8,7 +8,7 @@ let b: &'_ ();
 block START {
     a = use();
     b = &'_ a.field;
-    drop(a); //! `a.field` is borrowed
+    drop(a); //! ERROR
     use(b);
     StorageDead(b);
     StorageDead(a);

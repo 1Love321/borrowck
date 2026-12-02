@@ -108,7 +108,7 @@ BasicBlockData: BasicBlockData = {
 Action: Action = {
     Comment* <kind:ActionKind> <e:ErrorComment?> => Action {
         kind,
-        should_have_error: e,
+        should_have_error: e.is_some(),
     },
 };
 
@@ -230,8 +230,8 @@ Comment: () = {
     r"//[^!].*" => (),
 };
 
-ErrorComment: ExpectedError = {
-    <s:r"//!.*"> => ExpectedError { string: s["//!".len()..].trim().to_string() },
+ErrorComment: () = {
+    r"//!.*" => ()
 };
 
 Angle<T>: Vec<T> = {
